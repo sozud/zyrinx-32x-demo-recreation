@@ -1,0 +1,9 @@
+# Pictures a second in our ares with the manuals' clocks (make rom-check), for the ROM's last page: report.c. Copied by hand
+world      21.3
+island     17.6
+canyonp    13.2
+night      27.8
+swirl      20.0
+hall       23.3
+corridor   28.7
+voxel      29.9

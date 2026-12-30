@@ -1,0 +1,5 @@
+[submodule "emu/ares"]
+	path = emu/ares
+	url = https://github.com/sozud/ares.git
+	branch = 32xdemo
+	shallow = true

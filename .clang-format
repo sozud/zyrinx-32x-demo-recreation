@@ -1,0 +1,7 @@
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 120
+# the order matters here: some files are compiled into others
+SortIncludes: Never
+AllowShortFunctionsOnASingleLine: Empty
+BreakStringLiterals: false

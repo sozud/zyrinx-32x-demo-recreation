@@ -1,0 +1,6 @@
+kind card
+time 39.3 46.5
+sky 26 22 22
+line 39.65 59 55 0 A presentation of different
+line 40.61 92 79 0 polygon methods.
+line 42.70 77 140 0 Flat shaded polygons

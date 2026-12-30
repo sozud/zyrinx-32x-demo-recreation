@@ -1,0 +1,13 @@
+build/
+video/
+__pycache__/
+.DS_Store
+scenes/voxel_amok.txt
+scenes/notice.txt
+# yours: your own version of the song, the settings of this computer, notes made in the viewer
+/track.fur
+/local.mk
+/music/
+/review/
+/GOAL.md
+/-

@@ -1,0 +1,28 @@
+# The build anybody gets from this repository alone: with stand-ins for the tape's textures and the film's voices.
+name: build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t demo32x .
+      - run: docker run --rm -v "$PWD":/src demo32x sh tools/ci.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rom-soundtrack-pictures
+          path: |
+            build/m32x/port/demo.32x
+            build/sound/song.wav
+            build/ci/*.png
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew install sdl3 pkgconf
+      - run: make
+      - run: ./build/demo --dump-smooth scenes/island.txt /dev/null 97 104 109

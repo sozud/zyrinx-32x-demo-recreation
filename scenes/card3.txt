@@ -1,0 +1,5 @@
+kind card
+time 118 125
+sky 40 18 16
+line 120.99 35 95 0 Texture mapped and Gouraud
+line 121.89 89 119 0 shaded polygons

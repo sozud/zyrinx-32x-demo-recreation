@@ -1,0 +1,4 @@
+kind card
+time 78.4 83.2
+sky 26 22 22
+line 79.70 54 103 0 Gouraud shaded polygons

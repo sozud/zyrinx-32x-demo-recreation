@@ -1,0 +1,29 @@
+# Which order of the song (hexadecimal, as Furnace shows it) plays in which part of the tape; -- is silence. The parts are 64 rows, 11.294 s.
+# After a change: make sound
+lead 00   # 7.75 s, 17 rows
+0    01   # 10.84 s
+1    02   # 22.13 s
+2    03   # 33.43 s
+3    04   # 44.72 s
+4    05   # 56.01 s
+5    06   # 67.31 s
+6    07   # 78.60 s
+7    08   # 89.90 s
+8    09   # 101.19 s
+9    0A   # 112.49 s
+10   0B   # 123.78 s
+11   0C   # 135.07 s
+12   0D   # 146.37 s
+13   0E   # 157.66 s
+14   0F   # 168.96 s
+15   10   # 180.25 s
+16   11   # 191.54 s
+17   12   # 202.84 s
+18   13   # 214.13 s
+19   14   # 225.43 s
+20   15   # 236.72 s
+21   16   # 248.01 s
+22   17   # 259.31 s
+23   18   # 270.60 s
+24   19   # 281.90 s
+25   1A   # 293.19 s

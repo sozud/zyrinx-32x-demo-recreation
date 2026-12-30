@@ -1,0 +1,9 @@
+kind card
+time 21 32.2
+sky 4 4 10
+line 23.15 45 40 0 The following demonstration
+line 24.11 64 64 0 highlights the amazing
+line 24.89 84 88 0 capabilities of the
+line 25.58 119 117 0 SEGA 32X
+line 25.89 99 146 0 all running 100%
+line 26.47 49 170 0 realtime on a standard 32X!

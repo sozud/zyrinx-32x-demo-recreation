@@ -1,0 +1,41 @@
+<!doctype html><meta charset=utf-8><title>Block labels</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17181b;color:#e4e4e7;font:14px/1.4 system-ui;display:grid;grid-template-columns:1fr 684px;height:100vh;overflow:hidden}
+#m{width:100%;height:100vh;display:block;cursor:crosshair}#s{padding:12px;overflow:auto;border-left:1px solid #333}
+h2{font-size:14px;margin:14px 0 6px}button{background:#2c2f36;color:inherit;border:1px solid #4a4e58;border-radius:5px;padding:5px 10px;font:inherit;cursor:pointer}button:hover{background:#3a3e48}
+#t{width:640px;height:400px;image-rendering:pixelated;background:#000;display:block}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+#a{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.c canvas{width:100%;image-rendering:pixelated;display:block;cursor:pointer}.c{font-size:12px}.c button{width:100%;margin-top:3px;padding:3px}
+#z{width:200px;height:200px;image-rendering:pixelated}.k{color:#a1a1aa;font-size:12.5px}b.n{padding:2px 9px;border-radius:4px;color:#000}#save{color:#86efac}
+</style>
+<canvas id=m></canvas><div id=s>
+<div class=row><b id=who>Click a square on the map</b><span id=lab></span><span id=save></span></div>
+<canvas id=t width=640 height=400></canvas>
+<div class=row><button id=pv>&larr; other view</button><button id=nx>other view &rarr;</button><button id=ol>outline on/off (O)</button><span id=tm class=k></span></div>
+<div class=row><button id=new>New block (N)</button><button id=clr>Remove label (Backspace)</button><button id=uns>Unsure (U)</button><button id=hi>Colours / heights (H)</button></div>
+<h2>Looks most like</h2><div id=a></div>
+<h2>How it works</h2><div class=k>Squares with the same number are the same block. Click a square, press <b>N</b> for a new number, then press <b>Same</b> under a match, or <b>shift-click</b> any square on the map to give it that number too.<br>Wheel: zoom. Drag: move. Arrow keys: next square. Numbers of squares are column, row, as in scenes/voxel.blocks. Everything is saved at once.</div>
+<h2>The square from above</h2><canvas id=z width=32 height=32></canvas></div>
+<script>
+const $=i=>document.getElementById(i),m=$('m'),g=m.getContext('2d');let I,img=new Image,hi=new Image,L={},U={},pz=0,px=0,sel=null,V=[],vi=0,ol=1,sh=0,zoom=1.2,ox=0,oy=0,no=0;
+const col=n=>`hsl(${n*137.5%360} 85% 62%)`,key=(r,k)=>r+','+k,name=(r,k)=>k+', '+(31-r),j=u=>fetch(u).then(r=>r.json());
+function draw(){m.width=m.clientWidth*devicePixelRatio;m.height=m.clientHeight*devicePixelRatio;const d=devicePixelRatio;g.setTransform(d*zoom,0,0,d*zoom,d*ox,d*oy);g.imageSmoothingEnabled=false;g.drawImage(sh?hi:img,0,0);
+ g.lineWidth=1/zoom;g.strokeStyle='rgba(0,220,220,.45)';g.beginPath();for(let z=pz;z<=I.nz;z+=32){g.moveTo(0,z);g.lineTo(I.nx,z)}for(let x=px;x<=I.nx;x+=32){g.moveTo(x,0);g.lineTo(x,I.nz)}g.stroke();
+ g.textAlign='center';g.textBaseline='middle';for(const q in L){const[r,k]=q.split(',').map(Number),x=px+32*k,z=pz+32*r;g.strokeStyle=col(L[q]);g.lineWidth=2.5/zoom;g.strokeRect(x+1.5,z+1.5,29,29);g.font='bold 13px system-ui';g.lineWidth=3;g.strokeStyle='#000';const s=L[q]+(U[q]?'?':'');g.strokeText(s,x+16,z+16);g.fillStyle=col(L[q]);g.fillText(s,x+16,z+16)}
+ if(sel){g.strokeStyle='#fff';g.lineWidth=3/zoom;g.strokeRect(px+32*sel[1],pz+32*sel[0],32,32)}}
+function save(){$('save').textContent='saving';fetch('/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({labels:L,unsure:Object.keys(U)})}).then(r=>{$('save').textContent=r.ok?'saved':'NOT SAVED';$('save').style.color=r.ok?'':'#f87171'}).catch(()=>{$('save').textContent='NOT SAVED: is the server still running?';$('save').style.color='#f87171'})}
+function badge(){const n=sel&&L[key(...sel)];$('lab').innerHTML=n?`<b class=n style="background:${col(n)}">block ${n}${U[key(...sel)]?' ?':''}</b>`:sel?'<span class=k>no label</span>':'';$('who').textContent=sel?`Square ${name(...sel)}`:'Click a square on the map'}
+const fresh=()=>Math.max(0,...Object.values(L))+1;
+function give(q,n){L[q]=n;delete U[q];save();badge();draw();marks()}
+function same(r,k){if(!sel)return;const a=key(...sel),b=key(r,k);if(!L[a])L[a]=L[b]||fresh();give(b,L[a])}
+let al=[];function marks(){document.querySelectorAll('.c').forEach((e,i)=>{const[,r,k]=al[i],n=L[key(r,k)],bt=e.querySelector('button');bt.textContent=n?(sel&&n==L[key(...sel)]?'same: '+n:'Same (now '+n+')'):'Same';bt.style.color=n?col(n):''})}
+function cut(c,r,k){const q=c.getContext('2d');q.imageSmoothingEnabled=false;q.fillRect(0,0,32,32);q.drawImage(sh?hi:img,px+32*k,pz+32*r,32,32,0,0,32,32)}
+async function pick(r,k){if(r<0||k<0||pz+32*r>=I.nz||px+32*k>=I.nx)return;sel=[r,k];const my=++no;badge();draw();cut($('z'),r,k);const a=`r=${r}&k=${k}`;V=await j('/views?'+a);if(my!=no)return;vi=0;show();$('a').textContent='looking...';al=[];const q=await j('/alike?'+a);if(my!=no)return;al=q;$('a').textContent=q.length?'':'too little of this square is seen';for(const[s,r2,k2]of q){const e=document.createElement('div');e.className='c';const c=document.createElement('canvas');c.width=c.height=32;c.title='go there';c.onclick=()=>{pick(r2,k2)};cut(c,r2,k2);const b=document.createElement('button');b.onclick=()=>same(r2,k2);e.append(c,`${name(r2,k2)}  match ${s}`,b);$('a').append(e)}marks()}
+function show(){const q=$('t').getContext('2d');q.fillStyle='#000';q.fillRect(0,0,640,400);if(!V.length){$('tm').textContent='not seen on the tape';return}const v=V[vi],f=new Image,my=no;$('tm').textContent=`tape at ${v.t.toFixed(2)} s, view ${vi+1} of ${V.length}`;f.onload=()=>{if(my!=no||v!=V[vi])return;q.imageSmoothingEnabled=false;q.drawImage(f,0,0,640,400);if(!ol)return;const M=new Uint8Array(160*200);for(const[x,y,h]of v.px)for(let i=y;i<y+h&&i<200;i++)M[i*160+x/2]=1;q.fillStyle='#ff0';for(let y=0;y<200;y++)for(let x=0;x<160;x++)if(M[y*160+x]){const e=(a,b)=>a<0||a>159||b<0||b>199||!M[b*160+a];if(e(x-1,y))q.fillRect(x*4,y*2,1.5,2);if(e(x+1,y))q.fillRect(x*4+2.5,y*2,1.5,2);if(e(x,y-1))q.fillRect(x*4,y*2,4,1);if(e(x,y+1))q.fillRect(x*4,y*2+1,4,1)}};f.src='/frame.png?f='+v.f}
+const go=d=>{if(V.length){vi=(vi+d+V.length)%V.length;show()}},act={n(){if(sel)give(key(...sel),fresh())},backspace(){if(sel){delete L[key(...sel)];delete U[key(...sel)];save();badge();draw();marks()}},u(){const a=sel&&key(...sel);if(a&&L[a]){U[a]?delete U[a]:U[a]=1;save();badge();draw()}},o(){ol^=1;show()},h(){sh^=1;draw();if(sel){cut($('z'),...sel);document.querySelectorAll('.c canvas').forEach((c,i)=>cut(c,al[i][1],al[i][2]))}}};
+$('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);$('new').onclick=act.n;$('clr').onclick=act.backspace;$('uns').onclick=act.u;$('ol').onclick=act.o;$('hi').onclick=act.h;
+let dn=null;m.onpointerdown=e=>{dn=[e.clientX,e.clientY,ox,oy,0];m.setPointerCapture(e.pointerId)};m.onpointermove=e=>{if(!dn)return;const a=e.clientX-dn[0],b=e.clientY-dn[1];if(Math.hypot(a,b)>4)dn[4]=1;if(dn[4]){ox=dn[2]+a;oy=dn[3]+b;draw()}};
+m.onpointerup=e=>{const d=dn;dn=null;if(!d||d[4])return;const x=(e.clientX-ox)/zoom,z=(e.clientY-oy)/zoom,r=Math.floor((z-pz)/32),k=Math.floor((x-px)/32);if(r<0||k<0||z>=I.nz||x>=I.nx)return;e.shiftKey&&sel?same(r,k):pick(r,k)};
+m.addEventListener('wheel',e=>{e.preventDefault();const f=Math.exp(-e.deltaY*.0015),n=Math.min(12,Math.max(.4,zoom*f));ox=e.clientX-(e.clientX-ox)*n/zoom;oy=e.clientY-(e.clientY-oy)*n/zoom;zoom=n;draw()},{passive:false});
+onkeydown=e=>{const a={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[e.key];if(a){e.preventDefault();if(sel)pick(sel[0]+a[0],sel[1]+a[1]);return}if(e.metaKey||e.ctrlKey)return;const f=act[e.key.toLowerCase()];if(f){e.preventDefault();f()}};onresize=draw;
+(async()=>{I=await j('/info');I.nz=I.nx=I.size;L=I.labels;for(const q of I.unsure)U[q]=1;for(const[i,s]of[[img,'/map.png'],[hi,'/high.png']]){i.src=s;await i.decode()}const[x0,z0,x1,z1]=I.box;zoom=Math.min(m.clientWidth/(x1-x0),m.clientHeight/(z1-z0))*.96;ox=m.clientWidth/2-(x0+x1)/2*zoom;oy=m.clientHeight/2-(z0+z1)/2*zoom;draw();if(location.hash){const[k,r]=location.hash.slice(1).split(',').map(Number);pick(31-r,k)}})();
+</script>

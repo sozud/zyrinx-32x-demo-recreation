@@ -1,0 +1,11 @@
+# How long a scene's lists are on the 32X. A scene that isn't here: 1704 1000 1100 0. `test NAME` prints what the path needs ("room"); more than that is for the free camera
+# scene      corners in sight, of one processor, faces, bytes for the Polys of one processor (0: by its kind, m32x.h)
+opening      456  320  460  0
+world       1704 1000  860  0
+island      1100  640  540  0
+canyon      1190  760  640  0
+canyonsix4   704  500  520  14336
+night        680  380  240  0
+hall         370  250  160  0
+corridor     120   80   60  0
+canyonp      704  500  520  14336

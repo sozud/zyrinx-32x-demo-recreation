@@ -1,0 +1,9 @@
+qwen-tts==0.1.1
+torch==2.2.2
+torchaudio==2.2.2
+transformers==4.57.3
+accelerate==1.12.0
+numpy==1.26.4
+numba==0.61.2
+soundfile==0.14.0
+praat-parselmouth==0.4.7

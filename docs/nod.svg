@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-label="The camera's nod, as on the tape and as shown" font-family="system-ui, sans-serif" font-size="13" fill="#191919">
+<rect width="860" height="300" fill="#ffffff"/>
+<text x="20.0" y="24.0" text-anchor="start" fill="#191919" >How far the camera looks up or down at the end of the landscape, degrees</text>
+<line x1="60.0" y1="245.0" x2="810.0" y2="245.0" stroke="#e4e4e4" stroke-width="1" />
+<text x="52.0" y="249.0" text-anchor="end" fill="#666666" >−10</text>
+<line x1="60.0" y1="190.0" x2="810.0" y2="190.0" stroke="#e4e4e4" stroke-width="1" />
+<text x="52.0" y="194.0" text-anchor="end" fill="#666666" >−5</text>
+<line x1="60.0" y1="135.0" x2="810.0" y2="135.0" stroke="#e4e4e4" stroke-width="1" />
+<text x="52.0" y="139.0" text-anchor="end" fill="#666666" >0</text>
+<line x1="60.0" y1="80.0" x2="810.0" y2="80.0" stroke="#e4e4e4" stroke-width="1" />
+<text x="52.0" y="84.0" text-anchor="end" fill="#666666" >5</text>
+<text x="110.0" y="270.0" text-anchor="middle" fill="#666666" >276.00</text>
+<text x="235.0" y="270.0" text-anchor="middle" fill="#666666" >276.25</text>
+<text x="360.0" y="270.0" text-anchor="middle" fill="#666666" >276.50</text>
+<text x="485.0" y="270.0" text-anchor="middle" fill="#666666" >276.75</text>
+<text x="610.0" y="270.0" text-anchor="middle" fill="#666666" >277.00</text>
+<text x="735.0" y="270.0" text-anchor="middle" fill="#666666" >277.25</text>
+<text x="435.0" y="290.0" text-anchor="middle" fill="#666666" >seconds on the tape</text>
+<polyline points="70.0,142.3 90.0,159.5 110.0,181.5 130.0,201.6 150.0,217.8 170.0,228.3 190.0,231.7 210.0,228.0 230.0,217.5 250.0,200.7 270.0,178.5 290.0,154.0 310.0,130.0 330.0,109.5 350.0,94.5 370.0,85.1 390.0,81.1 410.0,82.6 430.0,88.9 450.0,98.6 470.0,110.3 490.0,122.7 510.0,134.9 530.0,146.6 550.0,157.6 570.0,167.4 590.0,175.3 610.0,180.5 630.0,181.9 650.0,178.9 670.0,172.2 690.0,163.3 710.0,153.6 730.0,144.3 750.0,135.8 770.0,127.7 790.0,119.9" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" />
+<circle cx="70.0" cy="142.3" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="90.0" cy="161.0" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="110.0" cy="180.3" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="130.0" cy="200.3" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="150.0" cy="217.8" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="170.0" cy="228.9" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="190.0" cy="233.3" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="210.0" cy="227.5" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="230.0" cy="216.8" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="250.0" cy="200.6" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="270.0" cy="182.8" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="290.0" cy="144.4" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="310.0" cy="126.4" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="330.0" cy="110.2" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="350.0" cy="96.4" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="370.0" cy="87.0" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="390.0" cy="79.1" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="410.0" cy="82.1" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="430.0" cy="89.1" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="450.0" cy="98.5" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="470.0" cy="110.5" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="490.0" cy="110.0" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="510.0" cy="147.6" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="530.0" cy="147.5" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="550.0" cy="96.8" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="570.0" cy="166.9" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="590.0" cy="174.4" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="610.0" cy="181.8" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="630.0" cy="180.9" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="650.0" cy="177.9" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="670.0" cy="173.6" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="690.0" cy="168.0" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="710.0" cy="151.7" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="730.0" cy="144.1" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="750.0" cy="135.2" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="770.0" cy="127.8" r="4" fill="#f47230" stroke="#ffffff"/>
+<circle cx="790.0" cy="120.3" r="4" fill="#f47230" stroke="#ffffff"/>
+<text x="560.0" y="100.8" text-anchor="start" fill="#191919" >a picture from 0.4 s before</text>
+<circle cx="566" cy="47" r="4" fill="#f47230"/>
+<text x="577.0" y="51.0" text-anchor="start" fill="#666666" >fitted to each of the tape's pictures</text>
+<line x1="560.0" y1="66.0" x2="573.0" y2="66.0" stroke="#257de0" stroke-width="2" />
+<text x="577.0" y="70.0" text-anchor="start" fill="#666666" >what the show plays</text>
+</svg>

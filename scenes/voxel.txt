@@ -1,0 +1,66 @@
+# Lemon's landscape. Places in map points; the map is 1024 x 1024, and a point is one of Lemon's. Map and pictures are read off the tape by tools/voxel_map.py
+kind voxel
+time 259.16 277.36
+sky 149 142 166
+landscape build/voxel/map.bin
+picture yucca build/voxel/yucca.bin 5.32 14.70
+picture tree build/voxel/tree.bin 14.58 13.82
+picture bone build/voxel/bone.bin 5.29 10.37
+picture lamp build/voxel/lamp.bin 3.45 4.77
+picture rock build/voxel/rock.bin 5.33 2.82
+picture stones build/voxel/stones.bin 12.09 10.64
+picture cactus build/voxel/cactus.bin 8.61 3.30
+picture skull build/voxel/skull.bin 13.71 6.71
+picture agave build/voxel/agave.bin 7.69 5.54
+picture aloe build/voxel/aloe.bin 14.98 15.97
+picture tiny build/voxel/tiny.bin 2.36 3.01
+thing agave 197.1 192.0 -1.01   # 19.49
+thing agave 223.9 182.0 -0.43   # 17.82
+thing agave 249.1 247.9 -1.26   # 17.99
+thing aloe 209.6 218.4 -0.99   # 15.51
+thing bone 289.7 496.3 -0.70   # 19.05
+thing bone 407.7 566.9 -1.41   # 19.84
+thing bone 447.6 471.5 -1.41   # 17.84
+thing bone 532.1 847.1 -1.04   # 18.96
+thing bone 559.9 957.7 -0.80   # 17.70
+thing bone 590.8 709.4 -1.53   # 19.72
+thing bone 589.0 816.8 -1.28   # 19.97
+thing bone 599.0 910.5 -0.97   # 17.03
+thing bone 155.7 415.0 -1.49   # 19.26
+thing cactus 272.6 481.8 -0.86   # 19.14
+thing cactus 319.3 502.6 -1.63   # 19.12
+thing lamp 544.5 646.5 -0.04   # 20.96
+thing lamp 544.8 613.2 3.02   # 23.77
+thing lamp 544.3 679.4 0.46   # 21.21
+thing lamp 543.7 710.4 -1.31   # 19.94
+thing lamp 544.2 740.6 2.34   # 23.09
+thing lamp 545.0 830.9 -1.96   # 19.29
+thing lamp 581.3 612.3 0.11   # 20.36
+thing lamp 580.6 679.2 0.55   # 21.55
+thing lamp 581.3 644.4 0.42   # 19.92
+thing lamp 581.8 708.9 -1.23   # 20.02
+thing lamp 581.9 738.0 -1.24   # 20.01
+thing lamp 581.2 769.9 -1.05   # 19.45
+thing lamp 581.0 829.2 -1.17   # 20.08
+thing rock 346.5 482.8 -1.22   # 16.78
+thing rock 534.9 819.1 -0.59   # 17.91
+thing rock 599.5 747.8 -0.84   # 19.66
+thing skull 209.1 285.6 -0.78   # 18.47
+thing stones 183.1 417.2 -2.42   # 18.33
+thing stones 196.8 483.6 -4.10   # 17.15
+thing stones 385.2 484.5 -2.47   # 17.03
+thing stones 587.6 585.2 -2.27   # 18.98
+thing tree 411.2 948.9 2.66   # 20.91
+thing tree 504.0 870.8 1.57   # 20.32
+thing tree 588.5 951.9 -0.55   # 18.20
+thing tree 595.0 912.4 -0.26   # 18.99
+thing yucca 158.4 155.9 -0.43   # 21.57
+thing yucca 155.9 130.9 0.24   # 19.74
+thing yucca 164.6 180.1 -0.12   # 19.88
+thing yucca 172.5 137.4 -0.63   # 19.12
+thing yucca 178.3 170.0 -0.85   # 19.65
+thing yucca 177.5 156.1 -0.29   # 18.96
+thing yucca 136.0 153.4 1.38   # 23.88
+thing yucca 145.0 175.3 -1.75   # 19.25
+thing yucca 143.8 135.3 0.84   # 21.84
+path voxel.path
